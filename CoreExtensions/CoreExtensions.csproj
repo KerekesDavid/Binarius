@@ -3,11 +3,11 @@
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <PackageId>CoreExtensionsAPI</PackageId>
-    <Version>1.1.6</Version>
+    <Version>1.2.0</Version>
     <Authors>MaxHwoy</Authors>
     <Company>MaxHwoy</Company>
     <Description>Library of useful extensions for System classes.</Description>
-    <Copyright>Copyright © 2020 MaxHwoy</Copyright>
+    <Copyright>© 2027 nlgxzef &amp; NFS Unlimiter Community - No rights reserved.</Copyright>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <RepositoryUrl>https://github.com/MaxHwoy/CoreExtensions</RepositoryUrl>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>

@@ -34,6 +34,7 @@ namespace CoreExtensions.Conversions
 			else
 			{
 
+				if (list.Capacity < count) list.Capacity = count;
 				for (int a1 = list.Count; a1 < count; ++a1) list.Add(new TypeID());
 
 			}
