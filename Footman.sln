@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Footman", "Footman\Footman.csproj", "{C75CC779-DE5F-4910-B71A-C4DDA504656F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C75CC779-DE5F-4910-B71A-C4DDA504656F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C75CC779-DE5F-4910-B71A-C4DDA504656F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C75CC779-DE5F-4910-B71A-C4DDA504656F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C75CC779-DE5F-4910-B71A-C4DDA504656F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B268B71A-4393-4B1F-8789-57948027B5DC}
+	EndGlobalSection
+EndGlobal

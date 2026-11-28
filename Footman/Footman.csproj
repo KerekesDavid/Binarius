@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net6.0;net8.0</TargetFrameworks>
+    <RootNamespace>Footman</RootNamespace>
+    <AssemblyName>Footman</AssemblyName>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <FileVersion>1.0.0</FileVersion>
+    <Authors>379Felipe &amp; nlgxzef</Authors>
+    <Description>Compression and decompression of the block formats of Black Box Need for Speed games: JDLZ, COMP, RAWW, HUFF and RFPK.</Description>
+    <Copyright>© 2027 nlgxzef &amp; NFS Unlimiter Community - No rights reserved.</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- Managed code only, so the same DLL works in 32 and 64 bit programs -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>1701;1702;1591</NoWarn>
+  </PropertyGroup>
+
+</Project>
