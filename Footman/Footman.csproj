@@ -9,7 +9,7 @@
     <FileVersion>1.0.0</FileVersion>
     <Authors>379Felipe &amp; nlgxzef</Authors>
     <Description>Compression and decompression of the block formats of Black Box Need for Speed games: JDLZ, COMP, RAWW, HUFF and RFPK.</Description>
-    <Copyright>© 2027 nlgxzef &amp; NFS Unlimiter Community - No rights reserved.</Copyright>
+    <Copyright>© 2027 379Felipe &amp; nlgxzef - No rights reserved.</Copyright>
     <NeutralLanguage>en</NeutralLanguage>
     <!-- Managed code only, so the same DLL works in 32 and 64 bit programs -->
     <PlatformTarget>AnyCPU</PlatformTarget>
