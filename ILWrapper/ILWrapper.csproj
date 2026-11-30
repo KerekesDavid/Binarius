@@ -13,12 +13,12 @@
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Drawing.Common" Version="5.0.3" />
