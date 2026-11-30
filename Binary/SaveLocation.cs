@@ -17,18 +17,8 @@ namespace Binary
     /// Checks if the game folder of a launcher can be written to when it gets loaded. If not, asks to run Binarius
     /// as administrator or to save to a folder on the Desktop instead.
     /// </summary>
-    internal static class SaveLocation
+    internal static partial class SaveLocation
     {
-        /// <summary>
-        /// Argument that opens a launcher in the editor: --editor [launcher]
-        /// </summary>
-        public const string EditorArgument = "--editor";
-
-        /// <summary>
-        /// Argument that installs a launcher: --install [launcher] [game folder]
-        /// </summary>
-        public const string InstallArgument = "--install";
-
         private const int ElevationDeclined = 1223; // ERROR_CANCELLED
 
         public enum Result
@@ -38,10 +28,7 @@ namespace Binary
             Restarted,
         }
 
-        // These three are the only things here that reach outside of Binarius
-        internal static Func<string> GetDesktop { get; set; } =
-            () => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-
+        // These two and GetDesktop are the only things here that reach outside of Binarius
         internal static Func<ProcessStartInfo, Process> StartProcess { get; set; } = Process.Start;
 
         internal static Func<bool> IsElevated { get; set; } = () =>
@@ -103,62 +90,6 @@ namespace Binary
                 if (confirmRestart != null && !confirmRestart()) continue;
                 if (TryRestart(owner, restartArguments)) return Result.Restarted;
             }
-        }
-
-        /// <summary>
-        /// The same question in the console.
-        /// </summary>
-        /// <returns>False if cancelled.</returns>
-        public static bool ResolveInConsole(Launch launch, string launcher)
-        {
-            var denied = SaveRedirect.FindDenied(launch.Directory, launch.Files);
-
-            if (denied is null)
-            {
-                SaveRedirect.Stop();
-                return true;
-            }
-
-            var output = SaveRedirect.FindFolder(GetDesktop(), launcher, launch.Directory, out var reused);
-
-            Console.WriteLine(GetReason(denied));
-            Console.WriteLine(GetDesktopText(output, reused));
-            Console.WriteLine("To save to the game folder, answer no and run Binarius as administrator.");
-            Console.WriteLine("Save to Desktop? [yes, no]: ");
-
-            var answer = Console.ReadLine()?.Trim();
-
-            if (!String.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase) &&
-                !String.Equals(answer, "y", StringComparison.OrdinalIgnoreCase))
-            {
-                Console.WriteLine("Cancelled, nothing was changed.");
-                return false;
-            }
-
-            SaveRedirect.Start(launch.Directory, output, launcher);
-            return true;
-        }
-
-        /// <summary>
-        /// Tells where the files were saved and what to do with them.
-        /// </summary>
-        public static string GetSavedText()
-        {
-            return $"The files are saved to {SaveRedirect.Output}, the game folder was not changed." +
-                Environment.NewLine + Environment.NewLine +
-                $"To apply them, follow the steps in {SaveRedirect.InfoName} in that folder.";
-        }
-
-        private static string GetReason(string denied) =>
-            $"Binarius does not have permission to write to {denied}, so it cannot save to the game folder.";
-
-        private static string GetDesktopText(string output, bool reused)
-        {
-            var text = $"Save to Desktop: saves to {output} instead and leaves the game folder as it is.";
-
-            if (reused) text += " That folder has files saved earlier for this game, which are used instead of the ones in the game folder.";
-
-            return text;
         }
 
         private static bool TryRestart(IWin32Window owner, string[] arguments)

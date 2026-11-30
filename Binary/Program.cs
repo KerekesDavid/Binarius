@@ -74,35 +74,7 @@ namespace Binary
 
             if (cliMode)
             {
-                var usage = eUsage.Invalid;
-
-                usage = args[0].ToLowerInvariant() switch
-                {
-                    "modder" => eUsage.Modder,
-                    "user" => eUsage.User,
-                    _ => throw new ArgumentException("Invalid argument: {args[0]} - \"user\" or \"modder\" expected."),
-                };
-                if (args.Length < 2)
-                {
-                    throw new ArgumentException("Expected argument missing: VERSN1 path missing");
-                }
-
-                if (args.Length < 3)
-                {
-                    throw new ArgumentException("Expected argument missing: VERSN2 path missing");
-                }
-
-                if (!File.Exists("MainLog.txt")) { using var str = File.Create("MainLog.txt"); }
-                if (!File.Exists("EndError.log")) { using var str = File.Create("EndError.log"); }
-                string pp = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName);
-                SetDependencyPaths(pp);
-
-                var cli = new CLI();
-
-                if (!cli.LoadProfile(args[1])) return;
-                cli.ImportEndscript(args[2]);
-                cli.Save();
-
+                Launcher.RunCommandLine(args, Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName));
                 return;
             }
 
@@ -122,7 +94,7 @@ namespace Binary
             if (!File.Exists("MainLog.txt")) { using var str = File.Create("MainLog.txt"); }
             if (!File.Exists("EndError.log")) { using var str = File.Create("EndError.log"); }
             string path = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName);
-            SetDependencyPaths(path);
+            Launcher.SetDependencyPaths(path);
 
             Application.ThreadException += new ThreadExceptionEventHandler(ThreadExceptionHandler);
             Binary.UI.ThemedBorders.Install();
@@ -132,57 +104,6 @@ namespace Binary
             {
                 NativeCallerX.FreeConsole();
             }
-        }
-
-        private static void SetDependencyPaths(string thispath)
-        {
-            string userdir = Path.Combine(thispath, "userkeys");
-            string mainc = Path.Combine(thispath, @"mainkeys\carbon.txt");
-            string userc = Path.Combine(thispath, @"userkeys\carbon.txt");
-            string mainmw = Path.Combine(thispath, @"mainkeys\mostwanted.txt");
-            string usermw = Path.Combine(thispath, @"userkeys\mostwanted.txt");
-            string mainps = Path.Combine(thispath, @"mainkeys\prostreet.txt");
-            string userps = Path.Combine(thispath, @"userkeys\prostreet.txt");
-            string mainuc = Path.Combine(thispath, @"mainkeys\undercover.txt");
-            string useruc = Path.Combine(thispath, @"userkeys\undercover.txt");
-            string mainug1 = Path.Combine(thispath, @"mainkeys\underground1.txt");
-            string userug1 = Path.Combine(thispath, @"userkeys\underground1.txt");
-            string mainug2 = Path.Combine(thispath, @"mainkeys\underground2.txt");
-            string userug2 = Path.Combine(thispath, @"userkeys\underground2.txt");
-            string usercustattr = Path.Combine(thispath, @"userkeys\CustomAttributes.txt");
-
-            // Optional vault (attrib) key lists, loaded only if present
-            MostWantedProfile.AttribHashList = Path.Combine(thispath, @"mainkeys\mostwanted_attrib.txt");
-            CarbonProfile.AttribHashList = Path.Combine(thispath, @"mainkeys\carbon_attrib.txt");
-            ProstreetProfile.AttribHashList = Path.Combine(thispath, @"mainkeys\prostreet_attrib.txt");
-            UndercoverProfile.AttribHashList = Path.Combine(thispath, @"mainkeys\undercover_attrib.txt");
-
-            CarbonProfile.MainHashList = mainc;
-            CarbonProfile.CustomHashList = userc;
-            MostWantedProfile.MainHashList = mainmw;
-            MostWantedProfile.CustomHashList = usermw;
-            ProstreetProfile.MainHashList = mainps;
-            ProstreetProfile.CustomHashList = userps;
-            UndercoverProfile.MainHashList = mainuc;
-            UndercoverProfile.CustomHashList = useruc;
-            Underground1Profile.MainHashList = mainug1;
-            Underground1Profile.CustomHashList = userug1;
-            Underground2Profile.MainHashList = mainug2;
-            Underground2Profile.CustomHashList = userug2;
-            Nikki.Core.Map.CustomAttribFile = usercustattr;
-
-            if (!Directory.Exists(userdir))
-            {
-                _ = Directory.CreateDirectory(userdir);
-            }
-
-            if (!File.Exists(userc)) { File.Create(userc).Dispose(); }
-            if (!File.Exists(usermw)) { File.Create(usermw).Dispose(); }
-            if (!File.Exists(userps)) { File.Create(userps).Dispose(); }
-            if (!File.Exists(useruc)) { File.Create(useruc).Dispose(); }
-            if (!File.Exists(userug1)) { File.Create(userug1).Dispose(); }
-            if (!File.Exists(userug2)) { File.Create(userug2).Dispose(); }
-            if (!File.Exists(usercustattr)) { File.Create(usercustattr).Dispose(); }
         }
 
         public static void ThreadExceptionHandler(object sender, ThreadExceptionEventArgs e)

@@ -111,3 +111,34 @@ git -C ILWrapper pull
 
 Darius (`Nikki.sln`) and Endscript (`Endscript.sln`) can be built on their own too. They need the same folder layout:
 Darius needs CoreExtensions and Footman next to it, and Endscript needs Darius, CoreExtensions and Footman.
+
+## Linux (command line)
+
+The Binarius editor is a Windows program, but its command line mode also runs natively on Linux as `Binarius.Cli`.
+It loads a launcher, applies an endscript to it and saves the game files, the same as `Binarius.exe modder ...` on
+Windows.
+
+### Requirements
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- The repositories from [Building Binarius](#1-clone-the-repositories) cloned side by side. ILWrapper is not needed.
+
+### Build
+
+```
+./build-linux.sh
+```
+
+This publishes the program to `Binarius.Cli/bin/publish/`, with the `mainkeys` folder next to it.
+
+### Usage
+
+```
+Binarius.Cli/bin/publish/Binarius.Cli modder <launcher.end> <script.end>
+```
+
+- The `Directory` of the launcher must be a Linux path (`/home/me/games/NFSMW`) or relative to the launcher. A
+  Windows path like `C:\Games\NFSMW` does not work.
+- Paths in launchers and endscripts can use `\` as on Windows, and letter case does not have to match: `GLOBAL\GLOBALB.LZC`
+  finds `Global/GlobalB.lzc`.
+- `MainLog.txt` and `EndError.log` are written to the current folder. Settings such as safe saving keep the defaults
+  of the Windows program, since there is no options window to change them.

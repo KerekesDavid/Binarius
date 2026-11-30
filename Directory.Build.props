@@ -1,0 +1,8 @@
+<Project>
+
+  <!-- Version of Binarius, shared by the Windows program (Binary) and the command line one (Binarius.Cli) -->
+  <PropertyGroup>
+    <BinariusVersion>2.11.1</BinariusVersion>
+  </PropertyGroup>
+
+</Project>

@@ -1931,7 +1931,7 @@ namespace Binary
                 Launch.Deserialize(filename, out var launch);
                 launch.ThisDir = Path.GetDirectoryName(filename);
 
-                FixLaunchDirectory(launch, filename);
+                Launcher.FixDirectory(launch, filename);
 
                 if (launch.UsageID != eUsage.Modder)
                 {
@@ -1983,7 +1983,7 @@ namespace Binary
 
                     Launch.Deserialize(filename, out launch);
                     launch.ThisDir = Path.GetDirectoryName(filename);
-                    FixLaunchDirectory(launch, filename);
+                    Launcher.FixDirectory(launch, filename);
 
                 }
 
@@ -2046,27 +2046,6 @@ namespace Binary
             return !this._edited || MessageBox.Show(this,
                 "You have unsaved changes which will be lost when restarting. Restart anyway?",
                 "Prompt", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
-        }
-
-        public static void FixLaunchDirectory(Launch launch, string filename)
-        {
-            string directory = Path.GetDirectoryName(filename);
-
-            try
-            {
-                if (Path.IsPathRooted(launch.Directory))
-                {
-                    return;
-                }
-
-                string maybePath = Path.GetFullPath(Path.Combine(directory, launch.Directory));
-
-                if (Directory.Exists(maybePath))
-                {
-                    launch.Directory = maybePath;
-                }
-            }
-            catch { }
         }
 
         private void LoadTreeView(string selected = null)

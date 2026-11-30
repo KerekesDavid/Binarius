@@ -1,6 +1,4 @@
-﻿using Binary.Prompt;
-
-using CoreExtensions.Management;
+﻿using CoreExtensions.Management;
 
 using Endscript.Commands;
 using Endscript.Core;
@@ -43,7 +41,7 @@ namespace Binary
             Launch.Deserialize(path, out var launch);
             launch.ThisDir = Path.GetDirectoryName(path);
 
-            Editor.FixLaunchDirectory(launch, path);
+            Launcher.FixDirectory(launch, path);
 
             if (launch.UsageID != eUsage.Modder)
             {
@@ -73,7 +71,7 @@ namespace Binary
 
                 Launch.Deserialize(path, out launch);
                 launch.ThisDir = Path.GetDirectoryName(path);
-                Editor.FixLaunchDirectory(launch, path);
+                Launcher.FixDirectory(launch, path);
 
             }
 
