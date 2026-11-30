@@ -18,6 +18,9 @@ internal static partial class Huff
     // payloads from this size get the table of symbol pairs too; for smaller ones building it takes longer than it saves
     private const int PairPayload = 8192;
 
+    // bytes the fast loop of one call may read, so that its bit positions fit in an int
+    private const int MaxPlainBytes = 0x0FFFFFF0;
+
     // the bit stream, read big-endian into a left-aligned 32 bit window that holds at least 25 bits after each read
     private struct BitReader
     {
@@ -57,10 +60,13 @@ internal static partial class Huff
             }
         }
 
-        /// <summary>Continues at the given bit of the data.</summary>
-        public void Seek(int bit)
+        /// <summary>
+        /// Continues at the given bit counted from the given byte (a bit position counted from the start of an array of
+        /// more than 256 MB would not fit in an int).
+        /// </summary>
+        public void Seek(int first, int bit)
         {
-            Pos = bit >> 3;
+            Pos = first + (bit >> 3);
             Bits = 0;
             Avail = 0;
             Fill();
@@ -327,15 +333,38 @@ internal static partial class Huff
     // decodes the symbols with codes in the table and the runs, until an escape, the end, a code longer than the table, the end
     // of the output or the last 4 bytes of the data. Each step loads the 32 bits at the bit position, which hold at least 25
     // bits of the stream, enough for two codes. Its own method with few values, so that they stay in registers even in a 32
-    // bit program
+    // bit program. The bits are counted from a byte "first": the start of the array, or in an array of more than 256 MB,
+    // where a bit position from its start no longer fits in an int (and a wrapped one would make the unchecked loads read
+    // outside the array), the byte where this call starts. So the arithmetic stays 32-bit, which keeps 32 bit programs fast
     private static int DecodePlain(byte[] data, byte[] o, int op, ushort[] table, uint[] pairs, ref BitReader r)
     {
         ref var entries = ref MemoryMarshal.GetArrayDataReference(table);
         ref var pairEntries = ref MemoryMarshal.GetArrayDataReference(pairs);
         var withPairs = pairs.Length != 0;
-        ref var source = ref MemoryMarshal.GetArrayDataReference(data);
-        var bit = r.Pos * 8 - r.Avail;
-        var safe = (data.Length - 4) * 8; // a 4 byte load from below this bit stays inside the array
+
+        int first, bit;
+        if (data.Length <= MaxPlainBytes)
+        {
+            first = 0;
+            bit = r.Pos * 8 - r.Avail;
+        }
+        else
+        {
+            var position = (long)r.Pos * 8 - r.Avail;
+            first = (int)(position >> 3);
+            bit = (int)(position & 7);
+        }
+
+        // a damaged stream may have read up to the end of the array already; the checked reader then does the rest
+        var left = data.Length - 4 - first - (bit >> 3);
+        if (left < 0)
+            return op;
+
+        ref var source = ref Unsafe.Add(ref MemoryMarshal.GetArrayDataReference(data), first);
+
+        // a 4 byte load from below this bit stays inside the array; at most MaxPlainBytes from first, so that it fits in an
+        // int (a block holds at most 64 MB, so a valid stream never reaches that, and the checked reader takes over if one does)
+        var safe = Math.Min(data.Length - 4 - first, MaxPlainBytes) * 8;
         var end = o.Length;
 
         while (op < end && bit < safe)
@@ -431,11 +460,11 @@ internal static partial class Huff
             bit = at + numberBits;
         }
 
-        r.Seek(bit);
+        r.Seek(first, bit);
         return op;
     }
 
-    // the 32 bits of the stream from the given bit, big-endian
+    // the 32 bits of the stream from the given bit, big-endian; the bit counts from source
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static uint Load(ref byte source, int bit)
     {
