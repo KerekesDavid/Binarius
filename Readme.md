@@ -150,5 +150,7 @@ Binarius.Cli/bin/publish/Binarius.Cli modder <launcher.end> <script.end>
   | 3 | Commands failed, the endscript could not be read, or files could not be loaded or saved. The files are still saved, as on Windows, unless saving was what failed. |
   | 4 | Cancelled: the answer to a question (such as *Save to Desktop?*) was no. |
 
+- Errors and warnings of the endscript's commands are printed to stderr, and written to `EndError.log` like on
+  Windows.
 - `MainLog.txt` and `EndError.log` are written to the current folder. Settings such as safe saving keep the defaults
   of the Windows program, since there is no options window to change them.

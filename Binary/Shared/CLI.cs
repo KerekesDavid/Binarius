@@ -204,6 +204,14 @@ namespace Binary
             {
 
                 Utils.WriteErrorsToLog(manager.Errors, path);
+
+                foreach (var error in manager.Errors)
+                {
+
+                    foreach (string line in Utils.GetErrorLines(error)) Console.Error.WriteLine(line);
+
+                }
+
                 Console.WriteLine($"Script {script} has been applied, however, {Utils.DescribeErrors(manager.Errors)}" +
                     $". Check EndError.log for more information.");
 
