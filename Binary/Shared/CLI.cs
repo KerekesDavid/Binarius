@@ -42,16 +42,12 @@ namespace Binary
 
         void PrintExceptions(string[] exceptions, string kind = "Exception")
         {
-            string print = "";
-
             foreach (string exception in exceptions)
             {
 
-                print += $"{kind}: {exception}\n";
+                Console.Error.WriteLine($"{kind}: {exception}");
 
             }
-
-            Console.WriteLine(print);
         }
 
         public Result LoadProfile(string path)
@@ -143,7 +139,7 @@ namespace Binary
                     Environment.NewLine + $"Command: [{parser.CurrentLine}]" + Environment.NewLine +
                     $"Error: {ex.GetLowestMessage()}";
 
-                Console.WriteLine(error);
+                Console.Error.WriteLine(error);
                 return Result.Failed;
 
             }
@@ -193,7 +189,7 @@ namespace Binary
             catch (Exception ex)
             {
 
-                Console.WriteLine("Error: " + ex.GetLowestMessage());
+                Console.Error.WriteLine("Error: " + ex.GetLowestMessage());
                 return Result.Failed;
 
             }
