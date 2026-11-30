@@ -15,14 +15,14 @@
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DocumentationFile>.\Nikki.xml</DocumentationFile>
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <NoWarn>1701;1702;1591</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
     <NoWarn>1701;1702;1591</NoWarn>
   </PropertyGroup>
 
