@@ -115,20 +115,25 @@ Undercover, and the Xbox 360 files of Most Wanted, Carbon and Undercover, and on
   decompresses correctly with Footman.
 - 80,280 deliberately damaged blocks were decompressed without a crash; the ones that couldn't be read returned
   `null`.
+- Every block of the Carbon (Xbox 360) track files, 65,641 in all, decompresses to the same data when read in place
+  from the whole file as from a copy of the block, including 47,737 blocks more than 256 MB into a 1.1 GB file.
 
-Compared with LZCompressLib, in a 32-bit program (the best of several rounds):
+Compared with LZCompressLib, in a 32-bit program (the best of two rounds for compression, of ten for decompression):
 
 | | Footman | LZCompressLib |
 |---|---|---|
 | JDLZ, compressed size | 52,373,565 bytes (−1.3%) | 53,046,928 bytes |
-| JDLZ, compression time | 16.3 s | 25.0 s |
+| JDLZ, compression time | 14.5 s (−26%) | 19.6 s |
 | HUFF, compressed size | 87,383,409 bytes (−0.5%) | 87,783,620 bytes |
-| HUFF, compression time | 3.21 s | 3.53 s |
-| RFPK, against the game's own blocks | −2.2% | (no RefPack compressor) |
-| Decompression of all blocks | 469 ms | 474 ms |
+| HUFF, compression time | 2.66 s (+5%) | 2.54 s |
+| RFPK, compressed size against the game's own blocks | 3,428,636 bytes (−2.2%) | (no RefPack compressor) |
+| JDLZ, decompression time | 293 ms (−13%) | 337 ms |
+| HUFF, decompression time | 113 ms (+14%) | 98 ms |
+| RFPK, decompression time | 25 ms (−10%) | 28 ms |
+| Decompression of all blocks | 430 ms (−7%) | 463 ms |
 
-HUFF decompression of small blocks is a little slower than LZCompressLib's, because building the lookup tables costs
-more than the few symbols save; on large blocks it is as fast.
+HUFF is slower to decompress mostly in small blocks, where building the lookup tables costs more than the few symbols
+save; on large blocks it is as fast. HUFF compression takes about as long as LZCompressLib's and writes smaller blocks.
 
 ## Building
 
