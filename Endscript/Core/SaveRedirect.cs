@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using CoreExtensions.IO;
 
 
 
@@ -74,11 +75,11 @@ namespace Endscript.Core
 			for (int i = 1; i <= 1000; ++i)
 			{
 
-				var folder = Normalize(Path.Combine(parent, i == 1 ? name : $"{name} ({i})"));
+				var folder = Normalize(PathX.Combine(parent, i == 1 ? name : $"{name} ({i})"));
 
 				if (File.Exists(folder)) continue;
 
-				var info = Path.Combine(folder, InfoName);
+				var info = PathX.Combine(folder, InfoName);
 
 				if (File.Exists(info))
 				{
@@ -124,7 +125,7 @@ namespace Endscript.Core
 
 			Directory.CreateDirectory(output);
 
-			var info = Path.Combine(output, InfoName);
+			var info = PathX.Combine(output, InfoName);
 			var erased = new string[0];
 
 			if (File.Exists(info))
@@ -210,7 +211,7 @@ namespace Endscript.Core
 			var full = Normalize(path);
 
 			return IsInside(full, Output, out var relative)
-				? (relative.Length == 0 ? Game : Path.Combine(Game, relative))
+				? (relative.Length == 0 ? Game : PathX.Combine(Game, relative))
 				: path;
 		}
 
@@ -325,7 +326,7 @@ namespace Endscript.Core
 		/// <returns>The first folder or file access to which is denied; null if none.</returns>
 		public static string FindDenied(string game, IEnumerable<string> files)
 		{
-			var paths = files.Select(_ => Path.GetFullPath(Path.Combine(game, _))).ToArray();
+			var paths = files.Select(_ => Path.GetFullPath(PathX.Combine(game, _))).ToArray();
 
 			var folders = new[] { Path.GetFullPath(game) }
 				.Concat(paths.Select(Path.GetDirectoryName))
@@ -365,7 +366,7 @@ namespace Endscript.Core
 
 			if (String.IsNullOrEmpty(folder)) return true;
 
-			var probe = Path.Combine(folder, $".binarius-{Guid.NewGuid():N}.tmp");
+			var probe = PathX.Combine(folder, $".binarius-{Guid.NewGuid():N}.tmp");
 
 			try
 			{
@@ -383,7 +384,7 @@ namespace Endscript.Core
 
 		private static string Normalize(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
 
-		private static string InOutput(string relative) => relative.Length == 0 ? Output : Path.Combine(Output, relative);
+		private static string InOutput(string relative) => relative.Length == 0 ? Output : PathX.Combine(Output, relative);
 
 		// False when not active, outside of the game folder, or already in the output folder
 		private static bool TryRelative(string path, out string relative)
@@ -475,7 +476,7 @@ namespace Endscript.Core
 
 			// The order NTFS lists in
 			return names.OrderBy(_ => _, StringComparer.OrdinalIgnoreCase)
-				.Select(_ => Path.Combine(directory, _))
+				.Select(_ => PathX.Combine(directory, _))
 				.Where(exists)
 				.ToArray();
 		}
@@ -500,7 +501,7 @@ namespace Endscript.Core
 
 			foreach (var relative in erased.OrderBy(_ => _, StringComparer.OrdinalIgnoreCase)) text.AppendLine(EraseKey + relative);
 
-			var info = Path.Combine(output, InfoName);
+			var info = PathX.Combine(output, InfoName);
 			var temp = $"{info}.{Guid.NewGuid():N}.tmp";
 
 			File.WriteAllText(temp, text.ToString(), Encoding.UTF8);

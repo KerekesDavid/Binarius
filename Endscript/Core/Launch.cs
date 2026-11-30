@@ -7,6 +7,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Nikki.Core;
+using CoreExtensions.IO;
 
 
 
@@ -45,7 +46,7 @@ namespace Endscript.Core
 
 		public void CheckEndscript()
 		{
-			string path = Path.Combine(this.ThisDir, this.Endscript);
+			string path = PathX.Combine(this.ThisDir, this.Endscript);
 			if (!File.Exists(path))
 			{
 
@@ -59,7 +60,7 @@ namespace Endscript.Core
 			foreach (var file in this.Files)
 			{
 
-				string path = Path.Combine(this.Directory, file);
+				string path = PathX.Combine(this.Directory, file);
 
 				if (!SaveRedirect.FileExists(path))
 				{
@@ -76,8 +77,8 @@ namespace Endscript.Core
 			foreach (var link in this.Links)
 			{
 				var path = link.PType == ePathType.Relative
-					? Path.Combine(this.ThisDir, link.File)
-					: Path.Combine(this.Directory, link.File);
+					? PathX.Combine(this.ThisDir, link.File)
+					: PathX.Combine(this.Directory, link.File);
 
 				path = SaveRedirect.Read(path);
 

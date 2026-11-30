@@ -8,6 +8,7 @@ using Nikki.Utils;
 using Nikki.Reflection.Enum;
 using Nikki.Support.Shared.Class;
 using CoreExtensions.Management;
+using CoreExtensions.IO;
 
 
 
@@ -51,7 +52,7 @@ namespace Endscript.Commands
 			if (collection is TPKBlock tpk)
 			{
 
-				var directory = Path.Combine(map.Directory, this._path);
+				var directory = PathX.Combine(map.Directory, this._path);
 				
 				if (!SaveRedirect.DirectoryExists(directory))
 				{

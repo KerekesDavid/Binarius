@@ -8,6 +8,7 @@ using Endscript.Profiles;
 using Endscript.Exceptions;
 using CoreExtensions.Text;
 using Nikki.Utils;
+using CoreExtensions.IO;
 
 
 
@@ -191,7 +192,7 @@ namespace Endscript.Core
 			var sdb = this._profile[splits[2]];
 			if (sdb is null) throw new Exception($"File {splits[2]} was never loaded");
 
-			var filename = Path.Combine(this._directory, splits[3]);
+			var filename = PathX.Combine(this._directory, splits[3]);
 			
 			if (!File.Exists(filename))
 			{

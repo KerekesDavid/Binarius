@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Nikki.Core;
 using Nikki.Reflection.Abstract;
+using CoreExtensions.IO;
 
 
 
@@ -13,7 +14,7 @@ namespace Endscript.Core
 		public FileBase Database { get; }
 		public string Filename { get; }
 		public string Folder { get; }
-		public string FullPath => Path.Combine(this.Folder, this.Filename);
+		public string FullPath => PathX.Combine(this.Folder, this.Filename);
 		public static string Watermark { get; set; }
 
 		public SynchronizedDatabase(GameINT game, string folder, string file)

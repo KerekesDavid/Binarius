@@ -4,6 +4,7 @@ using Nikki.Utils;
 using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Exceptions;
+using CoreExtensions.IO;
 
 
 
@@ -39,13 +40,13 @@ namespace Endscript.Commands
 				if (String.Compare(this._file, @"GLOBAL\GLOBALMEMORYFILE.BIN", StringComparison.OrdinalIgnoreCase) == 0)
 				{
 
-					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.LongUnlock);
+					Unlock(PathX.Combine(map.Profile.Directory, this._file), MemoryUnlock.LongUnlock);
 
 				}
 				else
 				{
 
-					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.FastUnlock);
+					Unlock(PathX.Combine(map.Profile.Directory, this._file), MemoryUnlock.FastUnlock);
 
 				}
 

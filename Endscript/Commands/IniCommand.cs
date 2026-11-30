@@ -4,6 +4,7 @@ using System.Text;
 using Endscript.Core;
 using Endscript.Exceptions;
 using Endscript.Helpers;
+using CoreExtensions.IO;
 
 
 
@@ -66,7 +67,7 @@ namespace Endscript.Commands
 		/// <summary>
 		/// Full path of the INI file in the game directory.
 		/// </summary>
-		protected string GetFullPath(CollectionMap map) => Path.Combine(map.Profile.Directory, this._path);
+		protected string GetFullPath(CollectionMap map) => PathX.Combine(map.Profile.Directory, this._path);
 
 		/// <summary>
 		/// Reads an INI file; returns false if it does not exist.

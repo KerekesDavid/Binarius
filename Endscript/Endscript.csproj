@@ -13,13 +13,13 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 	
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
-    <PlatformTarget Condition="'$(Platform)'=='AnyCPU'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 	

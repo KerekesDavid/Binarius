@@ -28,13 +28,13 @@ namespace Endscript.Streamable
 
 		public override void Load(string directory, string dest)
 		{
-            var lxry = Path.Combine(directory, this.LXRY);
-            var streamlxry = Path.Combine(directory, this.STREAMLXRY);
+            var lxry = PathX.Combine(directory, this.LXRY);
+            var streamlxry = PathX.Combine(directory, this.STREAMLXRY);
 
             if (!SaveRedirect.FileExists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
             if (!SaveRedirect.FileExists(streamlxry)) throw new FileNotFoundException($"File {streamlxry} does not exist");
 
-            this._directory = Path.Combine(directory, dest);
+            this._directory = PathX.Combine(directory, dest);
             SaveRedirect.CreateDirectory(this._directory);
             using var save = new SaveTransaction(directory);
 
@@ -76,14 +76,14 @@ namespace Endscript.Streamable
 				{
 
                     var section = this._sections[i];
-                    var totalpath = Path.Combine(this._directory, section.GetName());
+                    var totalpath = PathX.Combine(this._directory, section.GetName());
                     SaveRedirect.CreateDirectory(totalpath);
 
                     br.BaseStream.Position = section.FileOffset;
                     var array = br.ReadBytes(section.Size);
 
-                    var dataPath = Path.Combine(totalpath, "DATA.BIN");
-                    var setsPath = Path.Combine(totalpath, "Settings.end");
+                    var dataPath = PathX.Combine(totalpath, "DATA.BIN");
+                    var setsPath = PathX.Combine(totalpath, "Settings.end");
 
                     File.WriteAllBytes(save.Stage(dataPath), array);
                     File.WriteAllText(save.Stage(setsPath), MostWantedStreamingSection.Serialize(section));
@@ -92,7 +92,7 @@ namespace Endscript.Streamable
 
 			}
 
-            using (var sw = new StreamWriter(File.Open(save.Stage(Path.Combine(this._directory, "Sections.end")), FileMode.Create, FileAccess.Write)))
+            using (var sw = new StreamWriter(File.Open(save.Stage(PathX.Combine(this._directory, "Sections.end")), FileMode.Create, FileAccess.Write)))
 			{
 
                 sw.WriteLine("[VERSN5]");
@@ -112,15 +112,15 @@ namespace Endscript.Streamable
 
 		public override void Save(string directory, string src)
 		{
-            var lxry = Path.Combine(directory, this.LXRY);
-            var streamlxry = Path.Combine(directory, this.STREAMLXRY);
+            var lxry = PathX.Combine(directory, this.LXRY);
+            var streamlxry = PathX.Combine(directory, this.STREAMLXRY);
 
             if (!SaveRedirect.FileExists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
 
-            this._directory = Path.Combine(directory, src);
+            this._directory = PathX.Combine(directory, src);
             if (!SaveRedirect.DirectoryExists(this._directory)) throw new DirectoryNotFoundException($"Folder {this._directory} does not exist");
 
-            var sectionsPath = Path.Combine(this._directory, "Sections.end");
+            var sectionsPath = PathX.Combine(this._directory, "Sections.end");
             if (!SaveRedirect.FileExists(sectionsPath)) throw new FileNotFoundException($"Section.end file does not exist");
 
             var sectionList = File.ReadAllLines(SaveRedirect.Read(sectionsPath));
@@ -149,9 +149,9 @@ namespace Endscript.Streamable
                 for (int i = 0; i < sectionNames.Count; ++i)
                 {
 
-                    var dir = Path.Combine(this._directory, sectionNames[i]);
-                    var dataPath = Path.Combine(dir, "DATA.BIN");
-                    var setsPath = Path.Combine(dir, "Settings.end");
+                    var dir = PathX.Combine(this._directory, sectionNames[i]);
+                    var dataPath = PathX.Combine(dir, "DATA.BIN");
+                    var setsPath = PathX.Combine(dir, "Settings.end");
 
                     var array = File.ReadAllBytes(SaveRedirect.Read(dataPath));
                     var section = MostWantedStreamingSection.Deserialize(File.ReadAllText(SaveRedirect.Read(setsPath)));

@@ -4,6 +4,7 @@ using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
+using CoreExtensions.IO;
 
 
 
@@ -34,14 +35,14 @@ namespace Endscript.Commands
 			if (this._type == ePathType.Relative)
 			{
 
-				this._path = Path.Combine(map.Directory, this._path);
+				this._path = PathX.Combine(map.Directory, this._path);
 				if (SaveRedirect.DirectoryExists(this._path)) SaveRedirect.DeleteDirectory(this._path);
 
 			}
 			else
 			{
 
-				this._path = Path.Combine(map.Profile.Directory, this._path);
+				this._path = PathX.Combine(map.Profile.Directory, this._path);
 				if (SaveRedirect.DirectoryExists(this._path)) SaveRedirect.DeleteDirectory(this._path);
 
 			}

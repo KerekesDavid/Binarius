@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Endscript.Interfaces;
+using CoreExtensions.IO;
 
 
 
@@ -41,7 +42,7 @@ namespace Endscript.Commands.Logical
 			try
 			{
 
-				var path = Path.Combine(map.Profile.Directory, this._path);
+				var path = PathX.Combine(map.Profile.Directory, this._path);
 
 				return IniCommand.TryRead(path, out var text, out _) &&
 					IniEditor.TryGetValue(text, this._section, this._key, out var value) &&

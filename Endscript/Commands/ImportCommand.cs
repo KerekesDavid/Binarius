@@ -6,6 +6,7 @@ using Endscript.Helpers;
 using Endscript.Exceptions;
 using Nikki.Reflection.Abstract;
 using Nikki.Utils;
+using CoreExtensions.IO;
 
 
 
@@ -59,7 +60,7 @@ namespace Endscript.Commands
 
 			}
 
-			var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
+			var path = SaveRedirect.Read(PathX.Combine(map.Directory, this._path));
 
 			if (!File.Exists(path))
 			{

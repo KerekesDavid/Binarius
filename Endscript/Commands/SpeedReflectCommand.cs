@@ -4,6 +4,7 @@ using System.IO;
 using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Exceptions;
+using CoreExtensions.IO;
 
 
 
@@ -28,7 +29,7 @@ namespace Endscript.Commands
 		public override void Execute(CollectionMap map)
 		{
 			var dir = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName);
-			var speedfrom = Path.Combine(dir, "SpeedReflect.asi");
+			var speedfrom = PathX.Combine(dir, "SpeedReflect.asi");
 
 			if (!File.Exists(speedfrom))
 			{
@@ -40,16 +41,16 @@ namespace Endscript.Commands
 			if (String.Compare(this._type, "auto", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 
-				var speedto = Path.Combine(map.Profile.Directory, @"scripts\SpeedReflect.asi");
-				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, "scripts"));
+				var speedto = PathX.Combine(map.Profile.Directory, @"scripts\SpeedReflect.asi");
+				SaveRedirect.CreateDirectory(PathX.Combine(map.Profile.Directory, "scripts"));
 				SafeSave.Copy(speedfrom, speedto);
 
 			}
 			else // accounts as a directory
 			{
 
-				var speedto = Path.Combine(map.Profile.Directory, this._type);
-				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, Path.GetDirectoryName(this._type)));
+				var speedto = PathX.Combine(map.Profile.Directory, this._type);
+				SaveRedirect.CreateDirectory(PathX.Combine(map.Profile.Directory, Path.GetDirectoryName(this._type)));
 				SafeSave.Copy(speedfrom, speedto);
 
 			}

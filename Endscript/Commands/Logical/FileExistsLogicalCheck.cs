@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Endscript.Interfaces;
+using CoreExtensions.IO;
 
 
 
@@ -35,8 +36,8 @@ namespace Endscript.Commands.Logical
 			{
 
 				this._path = this._type == ePathType.Relative
-					? Path.Combine(map.Directory, this._path)
-					: Path.Combine(map.Profile.Directory, this._path);
+					? PathX.Combine(map.Directory, this._path)
+					: PathX.Combine(map.Profile.Directory, this._path);
 
 				return SaveRedirect.FileExists(this._path);
 

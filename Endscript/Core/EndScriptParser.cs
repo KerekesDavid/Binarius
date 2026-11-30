@@ -8,6 +8,7 @@ using Endscript.Profiles;
 using Endscript.Exceptions;
 using Endscript.Interfaces;
 using CoreExtensions.Text;
+using CoreExtensions.IO;
 
 
 
@@ -138,7 +139,7 @@ namespace Endscript.Core
 
 					}
 
-					var path = Path.Combine(this.Directory, splits[1]);
+					var path = PathX.Combine(this.Directory, splits[1]);
 					var addon = this.RecursiveRead(path);
 					if (addon != null) list.AddRange(addon);
 					continue;

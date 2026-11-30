@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Threading;
 using Endscript.Enums;
+using CoreExtensions.IO;
 
 
 
@@ -29,6 +30,9 @@ namespace Endscript.Core
 
 		[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
 		private static extern bool CreateHardLink(string link, string existing, IntPtr security);
+
+		[DllImport("libc", EntryPoint = "link", SetLastError = true)]
+		private static extern int UnixLink(string existing, string link);
 
 		private sealed class Entry
 		{
@@ -286,12 +290,12 @@ namespace Endscript.Core
 				var relative = Path.GetRelativePath(Path.GetFullPath(root), target);
 
 				if (relative != "." && !relative.StartsWith("..") && !Path.IsPathRooted(relative))
-					return Path.Combine(this._folder, relative);
+					return PathX.Combine(this._folder, relative);
 
 			}
 
 			// Keeps its name, numbered as two such files can have the same name
-			return Path.Combine(this._folder, OutsideFolderName, this._entries.Count.ToString("D5") + "_" + Path.GetFileName(target));
+			return PathX.Combine(this._folder, OutsideFolderName, this._entries.Count.ToString("D5") + "_" + Path.GetFileName(target));
 		}
 
 		// A symbolic link has to stay a link, so the file it points to is the one replaced
@@ -313,7 +317,7 @@ namespace Endscript.Core
 
 			lines.AddRange(this._entries.Select(_ => $"{Path.GetRelativePath(this._folder, _.Temp)} -> {_.Target}"));
 
-			try { File.WriteAllLines(Path.Combine(this._folder, ListName), lines); }
+			try { File.WriteAllLines(PathX.Combine(this._folder, ListName), lines); }
 			catch (IOException) { }
 			catch (UnauthorizedAccessException) { }
 		}
@@ -376,11 +380,11 @@ namespace Endscript.Core
 				// Files saved while no launcher is loaded (themes, exports and such) use their own folder
 				if (String.IsNullOrEmpty(parent) || !Directory.Exists(parent)) parent = Path.GetDirectoryName(target);
 
-				root = Path.Combine(Path.GetFullPath(parent), SafeSave.FolderName);
+				root = PathX.Combine(Path.GetFullPath(parent), SafeSave.FolderName);
 
 			}
 
-			var folder = Path.Combine(root, this._keep
+			var folder = PathX.Combine(root, this._keep
 				? $"save-{DateTime.Now:yyyyMMdd-HHmmss}-{this._id.Substring(0, 8)}"
 				: "save-" + this._id);
 
@@ -482,9 +486,27 @@ namespace Endscript.Core
 		// A hard link takes no time or space. File systems without them get a copy.
 		private static void KeepPreviousFile(string target, string previous)
 		{
-			if (OperatingSystem.IsWindows() && CreateHardLink(previous, target, IntPtr.Zero)) return;
+			if (TryHardLink(target, previous)) return;
 
 			File.Copy(target, previous, true);
+		}
+
+		private static bool TryHardLink(string existing, string link)
+		{
+			try
+			{
+
+				return OperatingSystem.IsWindows()
+					? CreateHardLink(link, existing, IntPtr.Zero)
+					: UnixLink(existing, link) == 0; // fails if the link exists, like CreateHardLink
+
+			}
+			catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException)
+			{
+
+				return false;
+
+			}
 		}
 
 		// One rename, so there is no moment without a file at the target. File.Replace takes two renames, and a

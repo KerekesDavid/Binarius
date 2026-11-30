@@ -4,6 +4,7 @@ using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
+using CoreExtensions.IO;
 
 
 
@@ -46,12 +47,12 @@ namespace Endscript.Commands
 		public override void Execute(CollectionMap map)
 		{
 			this._path_from = this._type_from == ePathType.Relative
-				? Path.Combine(map.Directory, this._path_from)
-				: Path.Combine(map.Profile.Directory, this._path_from);
+				? PathX.Combine(map.Directory, this._path_from)
+				: PathX.Combine(map.Profile.Directory, this._path_from);
 
 			this._path_to = this._type_to == ePathType.Relative
-				? Path.Combine(map.Directory, this._path_to)
-				: Path.Combine(map.Profile.Directory, this._path_to);
+				? PathX.Combine(map.Directory, this._path_to)
+				: PathX.Combine(map.Profile.Directory, this._path_to);
 
 			if (!SaveRedirect.FileExists(this._path_from))
 			{

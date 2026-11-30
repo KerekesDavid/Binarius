@@ -4,6 +4,7 @@ using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
+using CoreExtensions.IO;
 
 
 
@@ -42,7 +43,7 @@ namespace Endscript.Commands
 			if (this._type == ePathType.Relative)
 			{
 
-				this._path = Path.Combine(map.Directory, this._path);
+				this._path = PathX.Combine(map.Directory, this._path);
 
 				if (SaveRedirect.FileExists(this._path) && this._import == eImportType.negate) return;
 
@@ -54,7 +55,7 @@ namespace Endscript.Commands
 			else
 			{
 
-				this._path = Path.Combine(map.Profile.Directory, this._path);
+				this._path = PathX.Combine(map.Profile.Directory, this._path);
 
 				if (SaveRedirect.FileExists(this._path) && this._import == eImportType.negate) return;
 

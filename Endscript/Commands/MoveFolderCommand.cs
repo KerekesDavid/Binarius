@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Endscript.Commands.Logical;
+using CoreExtensions.IO;
 
 
 
@@ -47,12 +48,12 @@ namespace Endscript.Commands
 		public override void Execute(CollectionMap map)
 		{
 			this._path_from = this._type_from == ePathType.Relative
-				? Path.Combine(map.Directory, this._path_from)
-				: Path.Combine(map.Profile.Directory, this._path_from);
+				? PathX.Combine(map.Directory, this._path_from)
+				: PathX.Combine(map.Profile.Directory, this._path_from);
 
 			this._path_to = this._type_to == ePathType.Relative
-				? Path.Combine(map.Directory, this._path_to)
-				: Path.Combine(map.Profile.Directory, this._path_to);
+				? PathX.Combine(map.Directory, this._path_to)
+				: PathX.Combine(map.Profile.Directory, this._path_to);
 
 			if (!SaveRedirect.DirectoryExists(this._path_from))
 			{
@@ -80,7 +81,7 @@ namespace Endscript.Commands
             // Get the files in the source directory and copy to the destination directory
             foreach (string file in SaveRedirect.GetFiles(sourceDir))
             {
-                string targetFilePath = Path.Combine(destinationDir, Path.GetFileName(file));
+                string targetFilePath = PathX.Combine(destinationDir, Path.GetFileName(file));
 
 				if (this._import == eImportType.negate && SaveRedirect.FileExists(targetFilePath)) continue; // Skip existing files if negate
 
@@ -101,7 +102,7 @@ namespace Endscript.Commands
             {
                 foreach (string subDir in dirs)
                 {
-                    string newDestinationDir = Path.Combine(destinationDir, Path.GetFileName(subDir));
+                    string newDestinationDir = PathX.Combine(destinationDir, Path.GetFileName(subDir));
                     CopyDirectory(subDir, newDestinationDir, true, save);
                 }
             }

@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Exceptions;
 using Nikki.Utils;
 using Nikki.Support.Shared.Class;
+using CoreExtensions.IO;
 
 
 
@@ -42,7 +43,7 @@ namespace Endscript.Commands
 			if (collection is TPKBlock tpk)
 			{
 
-				var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
+				var path = SaveRedirect.Read(PathX.Combine(map.Directory, this._path));
 				tpk.AddTexture(this._cname, path);
 				PaletteArgument.Apply(tpk, this._cname.BinHash(), this._fix);
 

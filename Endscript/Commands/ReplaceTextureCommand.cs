@@ -7,6 +7,7 @@ using Nikki.Utils;
 using Nikki.Reflection.Enum;
 using Nikki.Support.Shared.Class;
 using CoreExtensions.Text;
+using CoreExtensions.IO;
 
 
 
@@ -48,7 +49,7 @@ namespace Endscript.Commands
 					? Convert.ToUInt32(this._texture, 16)
 					: this._texture.BinHash();
 
-				var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
+				var path = SaveRedirect.Read(PathX.Combine(map.Directory, this._path));
 				tpk.ReplaceTexture(key, KeyType.BINKEY, path);
 				PaletteArgument.Apply(tpk, key, this._fix);
 

@@ -3,6 +3,7 @@ using System.IO;
 using Endscript.Profiles;
 using Nikki.Reflection.Abstract;
 using Nikki.Reflection.Interface;
+using CoreExtensions.IO;
 
 
 
@@ -47,7 +48,7 @@ namespace Endscript.Core
 			{
 
 				var sdbpath = this.ReplaceInvalidPathChars(sdb.Filename.ToUpperInvariant());
-				var filepath = Path.Combine(this._directory, sdbpath);
+				var filepath = PathX.Combine(this._directory, sdbpath);
 				if (Directory.Exists(filepath)) Directory.CreateDirectory(filepath);
 				Directory.CreateDirectory(filepath);
 				sw.WriteLine($"new synchronize \"{sdb.Filename}\""); // write file name
@@ -56,14 +57,14 @@ namespace Endscript.Core
 				{
 
 					sw.WriteLine($"capacity \"{sdb.Filename}\" \"{manager.Name}\" {manager.Count}");
-					var managepath = Path.Combine(filepath, manager.Name);
+					var managepath = PathX.Combine(filepath, manager.Name);
 					Directory.CreateDirectory(managepath);
 					
 					foreach (Collectable collection in manager)
 					{
 
-						var cnamepath = Path.Combine(managepath, collection.CollectionName) + ".BIN";
-						var actual = Path.Combine(sdbpath, manager.Name, collection.CollectionName) + ".BIN";
+						var cnamepath = PathX.Combine(managepath, collection.CollectionName) + ".BIN";
+						var actual = PathX.Combine(sdbpath, manager.Name, collection.CollectionName) + ".BIN";
 						var asm = collection as IAssembly;
 
 						using (var bw = new BinaryWriter(File.Open(cnamepath, FileMode.Create)))
