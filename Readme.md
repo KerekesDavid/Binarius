@@ -140,5 +140,15 @@ Binarius.Cli/bin/publish/Binarius.Cli modder <launcher.end> <script.end>
   Windows path like `C:\Games\NFSMW` does not work.
 - Paths in launchers and endscripts can use `\` as on Windows, and letter case does not have to match: `GLOBAL\GLOBALB.LZC`
   finds `Global/GlobalB.lzc`.
+- Exit codes:
+
+  | Code | Meaning |
+  |---|---|
+  | 0 | Done. Warnings don't count as errors. |
+  | 1 | Unexpected error, written to `MainLog.txt`. |
+  | 2 | Wrong arguments. |
+  | 3 | Commands failed, the endscript could not be read, or files could not be loaded or saved. The files are still saved, as on Windows, unless saving was what failed. |
+  | 4 | Cancelled: the answer to a question (such as *Save to Desktop?*) was no. |
+
 - `MainLog.txt` and `EndError.log` are written to the current folder. Settings such as safe saving keep the defaults
   of the Windows program, since there is no options window to change them.

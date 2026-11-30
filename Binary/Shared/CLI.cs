@@ -16,6 +16,24 @@ namespace Binary
 {
     public class CLI
     {
+        /// <summary>
+        /// Outcome of a step, which is also the exit code of the command line mode.
+        /// </summary>
+        public enum Result
+        {
+            Success = 0, // maybe with warnings
+            Failed = 3, // commands failed, the endscript could not be read, or files could not be loaded or saved
+            Cancelled = 4, // the user answered no to a question
+        }
+
+        /// <summary>
+        /// The result that matters more: failing over cancelling over success.
+        /// </summary>
+        public static Result Worse(Result a, Result b) =>
+            a == Result.Failed || b == Result.Failed ? Result.Failed
+            : a == Result.Cancelled || b == Result.Cancelled ? Result.Cancelled
+            : Result.Success;
+
         BaseProfile m_profile;
 
         public CLI()
@@ -36,7 +54,7 @@ namespace Binary
             Console.WriteLine(print);
         }
 
-        public bool LoadProfile(string path)
+        public Result LoadProfile(string path)
         {
             Launch.Deserialize(path, out var launch);
             launch.ThisDir = Path.GetDirectoryName(path);
@@ -64,7 +82,7 @@ namespace Binary
 
             }
 
-            if (!SaveLocation.ResolveInConsole(launch, path)) return false;
+            if (!SaveLocation.ResolveInConsole(launch, path)) return Result.Cancelled;
 
             if (SaveRedirect.Read(path) != path) // an edited copy of the launcher is in the folder saved to
             {
@@ -86,10 +104,10 @@ namespace Binary
 
             this.PrintExceptions(exceptions);
             Console.WriteLine($"Completed in {watch.Elapsed.TotalSeconds} seconds");
-            return true;
+            return exceptions.Length == 0 ? Result.Success : Result.Failed;
         }
 
-        public void ImportEndscript(string path)
+        public Result ImportEndscript(string path)
         {
             var parser = new EndScriptParser(path)
             {
@@ -115,7 +133,7 @@ namespace Binary
             {
 
                 Console.WriteLine(ex.Message);
-                return;
+                return Result.Cancelled;
 
             }
             catch (Exception ex)
@@ -126,7 +144,7 @@ namespace Binary
                     $"Error: {ex.GetLowestMessage()}";
 
                 Console.WriteLine(error);
-                return;
+                return Result.Failed;
 
             }
 
@@ -176,7 +194,7 @@ namespace Binary
             {
 
                 Console.WriteLine("Error: " + ex.GetLowestMessage());
-                return;
+                return Result.Failed;
 
             }
 
@@ -196,6 +214,8 @@ namespace Binary
                 Console.WriteLine($"Script {script} has been successfully applied.");
 
             }
+
+            return manager.Errors.Any(_ => !_.IsWarning) ? Result.Failed : Result.Success;
 
             string GetInlinedOptions(ComboboxCommand command)
             {
@@ -238,7 +258,7 @@ namespace Binary
             }
         }
 
-        public void Save()
+        public Result Save()
         {
             Console.WriteLine("Saving... Please wait...");
 
@@ -252,6 +272,7 @@ namespace Binary
             this.PrintExceptions(exceptions, this.m_profile.LastSaveSucceeded ? "Warning" : "Exception");
             if (this.m_profile.LastSaveSucceeded && SaveRedirect.Active) Console.WriteLine(SaveLocation.GetSavedText());
             Console.WriteLine($"Completed in {watch.Elapsed.TotalSeconds} seconds");
+            return this.m_profile.LastSaveSucceeded ? Result.Success : Result.Failed;
         }
     }
 }

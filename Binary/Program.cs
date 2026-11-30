@@ -74,7 +74,8 @@ namespace Binary
 
             if (cliMode)
             {
-                Launcher.RunCommandLine(args, Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName));
+                Environment.ExitCode = Launcher.RunCommandLine(args,
+                    Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName));
                 return;
             }
 

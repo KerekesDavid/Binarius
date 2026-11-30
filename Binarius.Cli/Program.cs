@@ -18,6 +18,9 @@ namespace Binary
             {
                 Console.Error.WriteLine($"Usage: Binarius.Cli {Launcher.Usage}");
                 Console.Error.WriteLine("Loads the launcher, applies the endscript to it and saves the game files.");
+                Console.Error.WriteLine();
+                Console.Error.WriteLine("Exit codes: 0 done (warnings are fine), 1 unexpected error, 2 wrong arguments,");
+                Console.Error.WriteLine("3 commands failed or files could not be read, loaded or saved, 4 cancelled.");
                 return 2;
             }
 
@@ -32,8 +35,7 @@ namespace Binary
             try
             {
                 Utils.ApplySaveSettings();
-                Launcher.RunCommandLine(args, AppContext.BaseDirectory);
-                return 0;
+                return Launcher.RunCommandLine(args, AppContext.BaseDirectory);
             }
             catch (Exception e)
             {

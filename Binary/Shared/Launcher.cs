@@ -51,7 +51,8 @@ namespace Binary
         /// </summary>
         /// <param name="args">Command line arguments.</param>
         /// <param name="baseDirectory">Folder of the program, which has the mainkeys folder.</param>
-        public static void RunCommandLine(string[] args, string baseDirectory)
+        /// <returns>The exit code: a <see cref="CLI.Result"/>.</returns>
+        public static int RunCommandLine(string[] args, string baseDirectory)
         {
             var usage = args[0].ToLowerInvariant() switch
             {
@@ -76,9 +77,12 @@ namespace Binary
 
             var cli = new CLI();
 
-            if (!cli.LoadProfile(args[1])) return;
-            cli.ImportEndscript(args[2]);
-            cli.Save();
+            var result = cli.LoadProfile(args[1]);
+            if (result == CLI.Result.Cancelled) return (int)result;
+
+            result = CLI.Worse(result, cli.ImportEndscript(args[2]));
+            result = CLI.Worse(result, cli.Save());
+            return (int)result;
         }
 
         public static void SetDependencyPaths(string thispath)
