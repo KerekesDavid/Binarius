@@ -839,6 +839,40 @@
             <param name="stream"></param>
             <returns></returns>
         </member>
+        <member name="T:CoreExtensions.IO.PathX">
+            <summary>
+            Path helpers that give the paths of Windows games the same meaning on every system.
+            <para>
+            Launchers, endscripts and games name files with backslashes and do not care about letter case. On Windows
+            these do nothing beyond <see cref="M:System.IO.Path.Combine(System.String[])"/>. Elsewhere backslashes become directory
+            separators, and each part of a path that does not exist as written is matched to an existing file or folder
+            that differs only in case.
+            </para>
+            </summary>
+        </member>
+        <member name="M:CoreExtensions.IO.PathX.Normalize(System.String)">
+            <summary>
+            Turns backslashes into the directory separator of this system. Does nothing on Windows.
+            </summary>
+            <param name="path">Path to normalize; can be null.</param>
+            <returns>Normalized path.</returns>
+        </member>
+        <member name="M:CoreExtensions.IO.PathX.Combine(System.String[])">
+            <summary>
+            Combines paths like <see cref="M:System.IO.Path.Combine(System.String[])"/>, then resolves the result like Windows would:
+            see <see cref="T:CoreExtensions.IO.PathX"/>.
+            </summary>
+            <param name="paths">Parts of the path.</param>
+            <returns>Combined path.</returns>
+        </member>
+        <member name="M:CoreExtensions.IO.PathX.Resolve(System.String)">
+            <summary>
+            Finds the existing file or folder a path refers to when letter case is ignored. Parts that do not exist,
+            or that match more than one entry, are kept as written. Does nothing on Windows.
+            </summary>
+            <param name="path">Path to resolve; can be null.</param>
+            <returns>Resolved path.</returns>
+        </member>
         <member name="T:CoreExtensions.Management.eRoundType">
             <summary>
             Specifies type of rounding values.
