@@ -16,6 +16,10 @@ C# class library of useful extensions for System classes.
   - System.Collections.Generic
   - System.Runtime.InteropServices
 - Has XML documentation and method descriptions.
+- `PathX` makes Windows paths work on other systems: backslashes become directory separators, and files and
+  folders are found even when their letter case doesn't match (`GLOBAL\GLOBALB.LZC` finds `Global/GlobalB.lzc`).
+  On Windows it does nothing beyond `Path.Combine`.
+- Builds as 32-bit (x86) by default on Windows only, so 64-bit programs on Linux can load it.
 
 ## Motivation
 - Desire to learn and advance in programming

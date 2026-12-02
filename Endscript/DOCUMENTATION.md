@@ -103,6 +103,10 @@ v2.11 asks before running a script made for a newer version or another fork.
 Paths to files shipped with the mod (textures, exported collections) are relative to the folder of the endscript.
 Paths of INI files are relative to the game folder.
 
+Write paths the Windows way, with `\`. The command line Binarius on Linux (`Binarius.Cli`) reads them the same
+way: it turns `\` into `/`, and matches files and folders whose names differ only in letter case, so
+`GLOBAL\GLOBALB.LZC` finds `Global/GlobalB.lzc`. Scripts need no changes to run there.
+
 ### Blocks
 
 `checkbox`, `combobox` and `if` start a block. The block contains an option line for each choice, followed by
