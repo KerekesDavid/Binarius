@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Platforms>AnyCPU;x64</Platforms>
+    <PackageId>CoreExtensionsAPI</PackageId>
+    <Version>1.2.0</Version>
+    <Authors>MaxHwoy</Authors>
+    <Company>MaxHwoy</Company>
+    <Description>Library of useful extensions for System classes.</Description>
+    <Copyright>© 2027 nlgxzef &amp; NFS Unlimiter Community - No rights reserved.</Copyright>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <RepositoryUrl>https://github.com/MaxHwoy/CoreExtensions</RepositoryUrl>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageTags>CoreExtensions, CoreExtensionsAPI, Core, Extensions, API, System, Reflection, IO, Text, Cast</PackageTags>
+    <PackageIcon>Extensions.png</PackageIcon>
+    <PackageIconUrl />
+    <RepositoryType>Software Repository</RepositoryType>
+    <PackageReleaseNotes>Provides extensions to System, System.IO, System.Reflection, System.Text, and soon many others will be added as well.</PackageReleaseNotes>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DocumentationFile>CoreExtensions.xml</DocumentationFile>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
+    <NoWarn>1701;1702;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DocumentationFile>CoreExtensions.xml</DocumentationFile>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' And '$(OS)'=='Windows_NT'">x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\LICENSE.md">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>
