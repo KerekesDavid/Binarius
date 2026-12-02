@@ -5,8 +5,7 @@
 Binarius is an editor for the binary files of the Black Box Need for Speed games: Underground, Underground 2,
 Most Wanted, Carbon, ProStreet and Undercover.
 
-It is a fork of Binary that adds quality-of-life improvements and new features. Binary's main library, Nikki, was
-forked along with it and renamed Darius.
+It is a fork of Binarius with a Linux command line mode.
 
 ## Features
 
