@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Builds the command line Binarius (Binarius.Cli) for Linux. Needs the .NET 10 SDK and the dependency repositories
-# (CoreExtensions, Darius, Endscript, Footman) cloned next to this one; see Readme.md.
+# Builds the command line Binarius (Binarius.Cli) for Linux. Needs the .NET 10 SDK; see Readme.md.
 #
 #   ./build-linux.sh [output folder]     (default: Binarius.Cli/bin/publish)
 set -euo pipefail

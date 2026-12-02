@@ -12,7 +12,7 @@ rem ILWrapper: the 32-bit ones from ILWrapper\ILWrapper, the 64-bit ones from IL
 set "REPO=%~dp0"
 set "RELEASE=C:\nlgxzef Works\NFS Works\Binarius\Release"
 if not "%~1"=="" set "RELEASE=%~1"
-set "DOCS=%REPO%..\Endscript\DOCUMENTATION.md"
+set "DOCS=%REPO%Endscript\DOCUMENTATION.md"
 
 if not exist "%RELEASE%\_Read Me.txt" (
 	echo "%RELEASE%\_Read Me.txt" was not found.

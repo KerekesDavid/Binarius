@@ -29,9 +29,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\CoreExtensions\CoreExtensions\CoreExtensions.csproj" />
-    <ProjectReference Include="..\..\Endscript\Endscript\Endscript.csproj" />
-    <ProjectReference Include="..\..\Darius\Nikki\Nikki.csproj" />
+    <ProjectReference Include="..\CoreExtensions\CoreExtensions\CoreExtensions.csproj" />
+    <ProjectReference Include="..\Endscript\Endscript\Endscript.csproj" />
+    <ProjectReference Include="..\Darius\Nikki\Nikki.csproj" />
   </ItemGroup>
 
   <!-- The key lists, in a lowercase mainkeys folder next to the program like in the Windows release -->
